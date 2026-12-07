@@ -44,7 +44,7 @@
     "monorepo"
   ],
   "dependencies": {
-    "concurrently": "^10.0.7",
+    "concurrently": "^10.1.0",
     "wait-on": "^9.5.1"
   },
   "devDependencies": {

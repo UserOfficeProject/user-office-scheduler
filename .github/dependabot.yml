@@ -1,15 +1,76 @@
-# To get started with Dependabot version updates, you'll need to specify which
-# package ecosystems to update and where the package manifests are located.
-# Please see the documentation for all configuration options:
-# https://docs.github.com/github/administering-a-repository/configuration-options-for-dependency-updates
+# Specify a different separator for branch names
 
 version: 2
 updates:
-  - package-ecosystem: "npm"
-    directory: "/" # Location of package manifests
+  - package-ecosystem: 'npm'
+    directory: '/'
     schedule:
-      interval: "weekly"
+      interval: 'weekly'
+      day: 'saturday'
+      time: '08:00'
+    # Only 1 PR at a time so e2e tests pass and automerge completes before the next PR opens
+    open-pull-requests-limit: 1
     pull-request-branch-name:
       # Separate sections of the branch name with a hyphen because docker hub doesn't want slashes
       # for example, `dependabot-npm_and_yarn-next_js-acorn-6.4.1`
-      separator: "-"
+      separator: '-'
+    versioning-strategy: increase-if-necessary
+    cooldown:
+      default-days: 7
+
+  - package-ecosystem: 'npm'
+    directory: '/apps/backend'
+    schedule:
+      interval: 'weekly'
+      day: 'saturday'
+      time: '10:00'
+    open-pull-requests-limit: 1
+    pull-request-branch-name:
+      separator: '-'
+    versioning-strategy: increase-if-necessary
+    cooldown:
+      default-days: 7
+
+  - package-ecosystem: 'npm'
+    directory: '/apps/frontend'
+    schedule:
+      interval: 'weekly'
+      day: 'saturday'
+      time: '12:00'
+    open-pull-requests-limit: 1
+    pull-request-branch-name:
+      separator: '-'
+    versioning-strategy: increase-if-necessary
+    cooldown:
+      default-days: 7
+
+  - package-ecosystem: 'npm'
+    directory: '/apps/e2e'
+    schedule:
+      interval: 'weekly'
+      day: 'sunday'
+      time: '08:00'
+    open-pull-requests-limit: 1
+    pull-request-branch-name:
+      separator: '-'
+    versioning-strategy: increase-if-necessary
+    cooldown:
+      default-days: 7
+
+  - package-ecosystem: 'docker'
+    directories:
+      - '/apps/backend'
+      - '/apps/frontend'
+    schedule:
+      interval: 'weekly'
+      day: 'sunday'
+      time: '10:00'
+    open-pull-requests-limit: 1
+    pull-request-branch-name:
+      separator: '-'
+    allow:
+      - update-types:
+          - 'version-update:semver-minor'
+          - 'version-update:semver-patch'
+    cooldown:
+      default-days: 7

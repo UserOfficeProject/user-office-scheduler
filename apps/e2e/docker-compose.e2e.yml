@@ -1,5 +1,3 @@
-version: "3.8"
-
 # Used by user-office-develop to be able to run every components
 services:
   dev-auth-server:

@@ -310,3 +310,7 @@ jobs:
         with:
           name: cypress-screenshots
           path: apps/e2e/cypress/screenshots
+
+      - name: Dump core/gateway container logs
+        if: failure()
+        run: docker compose -f docker-compose.core.yml logs backend gateway

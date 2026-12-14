@@ -21,7 +21,7 @@ services:
     volumes:
       - /var/run/docker.sock:/var/run/docker.sock:ro
   db:
-    image: postgres:11-alpine
+    image: postgres:18-alpine
     restart: always
     environment:
       POSTGRES_PASSWORD: duopassword
@@ -31,7 +31,7 @@ services:
       - ../user-office-core/apps/backend/db_patches/:/docker-entrypoint-initdb.d/
 
   scheduler-db:
-    image: postgres:11-alpine
+    image: postgres:18-alpine
     restart: always
     environment:
       POSTGRES_DB: scheduler

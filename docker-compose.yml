@@ -27,6 +27,8 @@ services:
       POSTGRES_DB: duo
     volumes:
       - ../user-office-core/apps/backend/db_patches/:/docker-entrypoint-initdb.d/
+    healthcheck:
+      test: ["CMD-SHELL", "pg_isready -h localhost -p 5432"]
 
   scheduler-db:
     image: postgres:18-alpine
@@ -37,6 +39,8 @@ services:
       POSTGRES_PASSWORD: schedulerPassword
     volumes:
       - './apps/backend/db_patches/:/docker-entrypoint-initdb.d/'
+    healthcheck:
+      test: ["CMD-SHELL", "pg_isready -h localhost -p 5432"]
 
   factory:
     image: 'ghcr.io/userofficeproject/user-office-factory:develop'
@@ -121,9 +125,12 @@ services:
       DATE_TIME_FORMAT: dd-MM-yyyy HH:mm
       SCHEDULER_ENDPOINT: http://scheduler-backend:4200/graphql
     depends_on:
-      - duo-development-authorization-server
-      - db
-      - rabbitmq
+      duo-development-authorization-server:
+        condition: service_started
+      db:
+        condition: service_healthy
+      rabbitmq:
+        condition: service_started
     extra_hosts:
       - 'host.docker.internal:host-gateway'
 
@@ -144,9 +151,12 @@ services:
       USER_OFFICE_ENDPOINT: http://backend:4000/graphql
       UPSERT_PROPOSAL_BOOKING_TRIGGER_STATUSES: SCHEDULING
     depends_on:
-      - duo-development-authorization-server
-      - scheduler-db
-      - rabbitmq
+      duo-development-authorization-server:
+        condition: service_started
+      db:
+        condition: service_healthy
+      rabbitmq:
+        condition: service_started
 
   duo-development-authorization-server:
     image: 'ghcr.io/userofficeproject/user-office-development-authorization-server:develop'

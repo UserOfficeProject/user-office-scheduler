@@ -26,6 +26,8 @@ services:
       - ../user-office-core/apps/backend/db_patches/:/docker-entrypoint-initdb.d/
     ports:
       - 5432:5432
+    healthcheck:
+      test: ["CMD-SHELL", "pg_isready -h localhost -p 5432"]
 
   scheduler-db:
     image: postgres:18-alpine
@@ -38,6 +40,8 @@ services:
       - './apps/backend/db_patches/:/docker-entrypoint-initdb.d/'
     ports:
       - 5433:5432
+    healthcheck:
+      test: ["CMD-SHELL", "pg_isready -h localhost -p 5432"]
 
   factory:
     image: 'ghcr.io/userofficeproject/user-office-factory:develop'
@@ -114,9 +118,12 @@ services:
       DATE_TIME_FORMAT: dd-MM-yyyy HH:mm
       SCHEDULER_ENDPOINT: http://host.docker.internal:4200/graphql
     depends_on:
-      - duo-development-authorization-server
-      - db
-      - rabbitmq
+      duo-development-authorization-server:
+        condition: service_started
+      db:
+        condition: service_healthy
+      rabbitmq:
+        condition: service_started
     extra_hosts:
       - 'host.docker.internal:host-gateway'
     ports:

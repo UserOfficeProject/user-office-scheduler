@@ -153,7 +153,7 @@ services:
     depends_on:
       duo-development-authorization-server:
         condition: service_started
-      db:
+      scheduler-db:
         condition: service_healthy
       rabbitmq:
         condition: service_started

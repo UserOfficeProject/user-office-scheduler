@@ -14,7 +14,7 @@ services:
       - '3000:3000'
       - '8080:8080' # The Web UI (enabled by --api)
     volumes:
-      - /var/run/docker.sock:/var/run/docker.sock:ro
+      - ${CONTAINER_SOCK:-/var/run/docker.sock}:/var/run/docker.sock:ro
   db:
     image: postgres:18-alpine
     restart: always

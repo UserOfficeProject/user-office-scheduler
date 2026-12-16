@@ -13,6 +13,12 @@ To be able to start both backend and frontend locally you will need to:
 1. Install all needed dependencies with `npm install`
 2. Start the application using `npm run dev` or `npm run start`
 
+If running with a  non-docker container engine you may be reuqired to set `$CONTAINER_SOCK` e.g.
+
+```bash
+export CONTAINER_SOCK=$XDG_RUNTIME_DIR/podman/podman.sock
+```
+
 ## Check the .env file
 If .env file is not present during startup of the project, it will be created using example.env file template
 The `example.env` and `.env` files are located in `apps/backend` and `apps/frontend` respectively.
